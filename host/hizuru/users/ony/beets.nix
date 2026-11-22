@@ -22,6 +22,8 @@
     library = "/var/lib/beets/library.db";
     statefile = "/var/lib/beets/state.pickle";
     plugins = ["musicbrainz" "lyrics"];
+    # A reissue matched still dates the album by its first release.
+    original_date = true;
     # Never prompt; keep the file's own tags when MusicBrainz isn't sure.
     import = {
       move = true;
@@ -50,9 +52,13 @@
   };
 
   # Unattended: most albums here are partial, so missing tracks don't count
-  # against a match. Anything still unsure is left alone.
+  # against a match. Anything still unsure is left alone. A track for an album
+  # already retagged joins it rather than being skipped as a duplicate.
   autoAlbumConfig = yaml.generate "beets-album-auto.yaml" (lib.recursiveUpdate albumSettings {
-    import.quiet_fallback = "skip";
+    import = {
+      quiet_fallback = "skip";
+      duplicate_action = "merge";
+    };
     match = {
       distance_weights.missing_tracks = 0.0;
       max_rec.missing_tracks = "strong";
