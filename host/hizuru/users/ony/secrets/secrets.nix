@@ -13,6 +13,7 @@ in {
   "umami.age".publicKeys = keys;
   "navidrome.age".publicKeys = keys;
   "invoice-ninja.age".publicKeys = keys;
+  "multi-scrobbler.age".publicKeys = keys;
   "caddy.age".publicKeys = keys;
   "vaultwarden.age".publicKeys = keys;
   "password.age".publicKeys = keys;

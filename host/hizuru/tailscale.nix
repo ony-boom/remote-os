@@ -14,6 +14,7 @@
     slskd = config.services.slskd.settings.web.port;
     music-import = config.systemd.services.music-import.environment.PORT;
     beetshelf = config.services.beetshelf.port;
+    multi-scrobbler = 9078;
   };
 in {
   services.tailscale = {
