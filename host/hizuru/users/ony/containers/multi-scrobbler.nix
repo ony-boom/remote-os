@@ -20,9 +20,10 @@ in {
       SPOTIFY_ID = "spotify";
       SPOTIFY_REDIRECT_URI = "${url}/callback";
       ROCKSKY_ID = "rocksky";
-      # Rocksky rejects tracks without an ISRC, MBID or Spotify id; look them up.
-      RS_PRESETS = "default";
-      ROCKSKY_TRANSFORMS = "rocksky";
+      # Rocksky needs an ISRC, MBID or Spotify id, and Navidrome sends none. The
+      # rocksky transform would do, but crashes on null mbArtists (0.21.7).
+      MB_PRESETS = "default,sensible,native";
+      ROCKSKY_TRANSFORMS = "musicbrainz";
     };
     environmentFiles = [config.age.secrets.multi-scrobbler.path];
     ports = ["127.0.0.1:${port}:9078"];
