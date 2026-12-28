@@ -21,6 +21,13 @@
       url = "github:nix-community/home-manager";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+
+    # Follows nixpkgs so it runs the same beets as beets.nix: a newer one
+    # would migrate library.db under the older.
+    beetshelf = {
+      url = "github:ony-boom/beetshelf";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
   };
 
   nixConfig = {

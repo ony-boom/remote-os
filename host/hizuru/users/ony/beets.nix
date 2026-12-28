@@ -1,19 +1,21 @@
 # Files whatever slskd finishes downloading into /media/music, laid out like
 # the deemix-era library: Artist/Album/Artist - Title, with an .lrc beside it.
 {
+  inputs,
   lib,
   pkgs,
   ...
 }: let
   py = pkgs.python3.pkgs;
-  beets = py.toPythonApplication (py.beets.override {
+  beetsLib = py.beets.override {
     disableAllPlugins = true;
     pluginOverrides = {
       lyrics.enable = true;
       musicbrainz.enable = true;
     };
     doCheck = false;
-  });
+  };
+  beets = py.toPythonApplication beetsLib;
 
   yaml = pkgs.formats.yaml {};
 
@@ -74,7 +76,22 @@
   '';
   downloads = "/var/lib/slskd/downloads";
 in {
+  imports = [inputs.beetshelf.nixosModules.default];
+
   environment.systemPackages = [retag-album];
+
+  # Web UI on the same library, tailnet-only (see tailscale.nix): it has no login.
+  services.beetshelf = {
+    enable = true;
+    package = inputs.beetshelf.packages.${pkgs.stdenv.hostPlatform.system}.default.override {
+      beets = beetsLib;
+    };
+    user = "ony";
+    group = "users";
+    beetsDir = "/var/lib/beets";
+    configFile = config;
+    readWritePaths = ["/media/music" downloads];
+  };
 
   # slskd touches this after each finished file.
   systemd.paths.beets-import = {
