@@ -177,11 +177,11 @@
         "systems": "systems_3"
       },
       "locked": {
-        "lastModified": 1798477801,
-        "narHash": "sha256-jgRHR9xNgwkqb0rhPb+3Maa241j4tMXyyBmgUS/z07U=",
+        "lastModified": 1798709394,
+        "narHash": "sha256-O0QNLcU06sEHxVZSYy/amof+izTIQiu0vHv9pEQO9kc=",
         "owner": "ony-boom",
         "repo": "ony.world",
-        "rev": "2eab808fd2e91545ec1c98b076312e7910cd80b0",
+        "rev": "0579d5f610fb6b401879a77fcd88f0e940c55a21",
         "type": "github"
       },
       "original": {
